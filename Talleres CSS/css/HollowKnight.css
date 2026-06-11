@@ -1,0 +1,19 @@
+/* Comentario CSS */
+
+h1, h2, h3{
+    background-color: rgb(170, 171, 238);
+    font-size: 36px;
+}
+
+.destacado{
+    background-color: #ff9292;
+}
+
+.linea_lateral{
+    border-left: 3px solid #3d3349;
+    border-radius: 5px;
+}
+
+*{
+    font-family: Arial, Helvetica, sans-serif;
+}

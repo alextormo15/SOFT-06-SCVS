@@ -1,0 +1,28 @@
+.caja{
+    width: 75px;
+    height: 75px;
+    border: 4px solid #000;
+}
+
+#contenedor{
+    border: 2px solid #000;
+    height: 450px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.verde{
+    background-color: #607456;
+}
+
+.crema{
+    background-color: #EEE0CC;
+}
+
+.terracota{
+    background-color: #BA6A4C;
+}
+
+.granate{
+    background-color: #7B2525;
+}
