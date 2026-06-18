@@ -1,0 +1,98 @@
+:root {
+    --azulOscuro: #1e2a3e;
+    --celeste: #4390d8;
+    --gris: #f5f7fc4b;
+    --grisClaro: #e6ebfac7;
+    --blanco: #f3f2f2;
+    --borde-radio: 20px;
+    --padding: 3%;
+    --negro: #1e1d1d;
+    font-family: "system-ui", 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--gris);
+}
+
+.navbar{
+    background-color: var(--azulOscuro);
+    display: flex;
+    color: var(--blanco);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-left: var(--padding);
+    padding-right: var(--padding);
+    padding-top: 0%;
+    padding-bottom: 0%;
+}
+
+.nav-links{
+    display: flex;
+    gap: 10px;
+    list-style: none;
+}
+
+.nav-links li a{
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px;
+}
+
+#main-content{
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+.profile-card{
+    background-color: var(--blanco);
+    border-radius: var(--borde-radio);
+    max-width: 450px;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+    height: 75%;
+}
+
+.logo{
+    color: var(--azul);
+    font-weight: bold;
+    font-size: x-large;
+}
+
+.user-icon{
+    font-size: 20px;
+    color: var(--blanco);
+}
+
+.avatar{
+    border-radius: 200px;
+    border: 10px solid var(--celeste);
+}
+
+#profile-name{
+    font-weight: bold;
+    font-size: xx-large;
+}
+
+.btnprimary{
+    background: var(--celeste);
+    font-size: medium;
+    font-weight: bold;
+    border: 0px;
+    border-radius: var(--borde-radio);
+    color: var(--blanco);
+    padding: 10px 22px 10px 22px;
+}
+
+.btnsecondary{
+    background: var(--grisClaro);
+    font-size: medium;
+    font-weight: bold;
+    border: 0px;
+    border-radius: var(--borde-radio);
+    padding: 10px 22px 10px 22px;
+}
