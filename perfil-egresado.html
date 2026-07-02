@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <link rel="stylesheet" href="css/generico.css">
+    <link rel="stylesheet" href="css/campos-dinamicos.css"
 </head>
 <body>
     <!-- BARRA DE NAVEGACIÓN -->
@@ -17,7 +18,7 @@
             <a href="pagina-de-inicio.html"><span>U Cenfotec</span></a>
 
             <ul class="nav-links" role="list">
-                <li><a href="#">Gestión de Egresados</a></li>
+                <li><a href="registro-manual-egresados.html">Gestión de Egresados</a></li>
                 <li><a href="gestion-carreras.html">Gestión de Carreras</a></li>
             </ul>
 
@@ -36,7 +37,7 @@
     <main>
         <article>
             <section>
-                <h1>Perfil de Egresado</h1>
+                <h1>Perfil</h1>
             </section>
 
             <div class="avatar">
@@ -51,7 +52,7 @@
                 <span aria-hidden="true" class="label-requerido">*</span>
 
                 <div>
-                    <input type="text" id="nombre" placeholder="María Pérez" required aria-required="true" aria-describedby="ayuda-nombre">
+                    <input type="text" id="nombre" placeholder="ej. María Pérez" required aria-required="true" aria-describedby="ayuda-nombre">
 
                     <span id="ayuda-nombre" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
                 </div>
@@ -63,7 +64,7 @@
                 <span aria-hidden="true" class="label-requerido">*</span>
 
                 <div>
-                    <input type="number" id="identificacion" placeholder="112341234" disabled required aria-required="true" aria-describedby="ayuda-identificacion">
+                    <input type="number" id="identificacion" placeholder="ej. 112341234" disabled required aria-required="true" aria-describedby="ayuda-identificacion">
 
                     <span id="ayuda-identificacion" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
                 </div>
@@ -75,7 +76,7 @@
                 <span aria-hidden="true" class="label-requerido">*</span>
 
                 <div>
-                    <input type="email" id="correo" placeholder="usuario@ucenfotec.ac.cr" required aria-required="true" aria-describedby="ayuda-correo">
+                    <input type="email" id="correo" placeholder="ej. usuario@ucenfotec.ac.cr" required aria-required="true" aria-describedby="ayuda-correo">
 
                     <span id="ayuda-correo" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
                 </div>
@@ -87,7 +88,7 @@
                 <span aria-hidden="true" class="label-requerido">*</span>
 
                 <div>
-                    <input type="number" id="telefono" placeholder="12345678" required aria-required="true" aria-describedby="ayuda-telefono">
+                    <input type="number" id="telefono" placeholder="ej. 12345678" required aria-required="true" aria-describedby="ayuda-telefono">
 
                     <span id="ayuda-telefono" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
                 </div>
@@ -96,24 +97,20 @@
             <!-- Títulos Obtenidos -->
             <div>
                 <label for="titulos">Títulos Obtenidos</label>
-                <span aria-hidden="true" class="label-requerido">*</span>
+                <span class="label-opcional">(opcional)</span>
 
                 <div>
-                    <input type="text" id="titulos" placeholder="Técnico en Ciiberseguridad" required aria-required="true" aria-describedby="ayuda-titulos">
-
-                    <span id="ayuda-titulos" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                    <button type="button" class="agregar-lugar">+ Agregar Título Obtenido</button>
                 </div>
             </div>
 
             <!-- Carreras Asociadas -->
             <div>
                 <label for="carreras">Carreras Asociadas</label>
-                <span aria-hidden="true" class="label-requerido">*</span>
+                <span class="label-opcional">(opcional)</span>
 
                 <div>
-                    <input type="text" id="carreras" placeholder="Bachillerato en Ingeniería del Desarrollo de Software" required aria-required="true" aria-describedby="ayuda-carreras">
-
-                    <span id="ayuda-carreras" class="texto-oculto">Seleccione la(s) carrera(s) asociadas (ej. Bachillerato en Ingeniería del Desarrollo de Software).</span>
+                    <button type="button" class="agregar-lugar">+ Agregar Carrera Asociada</button>
                 </div>
             </div>
 
@@ -123,7 +120,7 @@
                 <span aria-hidden="true" class="label-requerido">*</span>
 
                 <div>
-                    <input type="text" id="escuelas" placeholder="Escuela de Ingeniería del Software" required aria-required="true" aria-describedby="ayuda-escuelas">
+                    <input type="text" id="escuelas" placeholder="ej. Escuela de Ingeniería del Software" required aria-required="true" aria-describedby="ayuda-escuelas">
 
                     <span id="ayuda-escuelas" class="texto-oculto">Seleccione la(s) escuelas(s) asociadas (ej. Escuela de Ingeniería del Software).</span>
                 </div>
@@ -135,7 +132,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Alexander Tortós Tormo</p>
+        <p>&copy; 2026, Alexander Tortós Tormo</p>
     </footer>
 </body>
 </html>
