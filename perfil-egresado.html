@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Egresado</title>
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="css/generico.css">
+</head>
+<body>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header role="banner">
+        <nav class="navbar" aria-label="Navegación principal">
+            <a href="pagina-de-inicio.html"><span>U Cenfotec</span></a>
+
+            <ul class="nav-links" role="list">
+                <li><a href="#">Gestión de Egresados</a></li>
+                <li><a href="gestion-carreras.html">Gestión de Carreras</a></li>
+            </ul>
+
+            <div class="navbarIconsGroup">
+                <div class="user-icon" aria-label="Iniciar Sesión">
+                    <a href="inicio-sesion.html"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i></a>
+                </div>
+                <div class="user-icon" aria-label="Perfil de usuario">
+                    <a href="perfil-egresado.html"><i class="fas fa-user-circle" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <article>
+            <section>
+                <h1>Perfil de Egresado</h1>
+            </section>
+
+            <div class="avatar">
+                <i class="fas fa-user-circle" aria-hidden="true"></i>
+            </div>
+        </article>
+
+        <form action="" novalidate>
+            <!-- Nombre -->
+            <div>
+                <label for="nombre">Nombre</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="text" id="nombre" placeholder="María Pérez" required aria-required="true" aria-describedby="ayuda-nombre">
+
+                    <span id="ayuda-nombre" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                </div>
+            </div>
+
+            <!-- Identificación -->
+            <div>
+                <label for="identificacion">Identificación</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="number" id="identificacion" placeholder="112341234" disabled required aria-required="true" aria-describedby="ayuda-identificacion">
+
+                    <span id="ayuda-identificacion" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                </div>
+            </div>
+
+            <!-- Correo -->
+            <div>
+                <label for="correo">Correo</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="email" id="correo" placeholder="usuario@ucenfotec.ac.cr" required aria-required="true" aria-describedby="ayuda-correo">
+
+                    <span id="ayuda-correo" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                </div>
+            </div>
+
+            <!-- Teléfono -->
+            <div>
+                <label for="telefono">Teléfono</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="number" id="telefono" placeholder="12345678" required aria-required="true" aria-describedby="ayuda-telefono">
+
+                    <span id="ayuda-telefono" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                </div>
+            </div>
+
+            <!-- Títulos Obtenidos -->
+            <div>
+                <label for="titulos">Títulos Obtenidos</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="text" id="titulos" placeholder="Técnico en Ciiberseguridad" required aria-required="true" aria-describedby="ayuda-titulos">
+
+                    <span id="ayuda-titulos" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                </div>
+            </div>
+
+            <!-- Carreras Asociadas -->
+            <div>
+                <label for="carreras">Carreras Asociadas</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="text" id="carreras" placeholder="Bachillerato en Ingeniería del Desarrollo de Software" required aria-required="true" aria-describedby="ayuda-carreras">
+
+                    <span id="ayuda-carreras" class="texto-oculto">Seleccione la(s) carrera(s) asociadas (ej. Bachillerato en Ingeniería del Desarrollo de Software).</span>
+                </div>
+            </div>
+
+            <!-- Escuelas Asociadas -->
+            <div>
+                <label for="escuelas">Escuelas Asociadas</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="text" id="escuelas" placeholder="Escuela de Ingeniería del Software" required aria-required="true" aria-describedby="ayuda-escuelas">
+
+                    <span id="ayuda-escuelas" class="texto-oculto">Seleccione la(s) escuelas(s) asociadas (ej. Escuela de Ingeniería del Software).</span>
+                </div>
+            </div>
+
+            <button class="guardar-formulario">Actualizar Datos</button>
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Alexander Tortós Tormo</p>
+    </footer>
+</body>
+</html>
