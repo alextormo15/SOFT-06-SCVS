@@ -70,6 +70,36 @@
                 </div>
             </div>
 
+            <!-- Contraseña -->
+            <div>
+                <label for="contrasenna">Contraseña</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="password" id="contrasenna" required aria-required="true">
+
+                    <!-- Botón de mostrar contraseña -->
+                    <button type="button" id="btnMostrarContrasenna" aria-label="Mostrar contraseña"
+                        class="mostrar-contrasenna"><i id="iconoContrasenna" class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                </div>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div>
+                <label for="confirmar">Confirmar contraseña</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="password" id="confirmar" required aria-required="true" aria-describedby="ayuda-confirmar">
+
+                    <!-- Botón de mostrar contraseña -->
+                    <button type="button" id="btnMostrarConfirmacion" aria-label="Mostrar contraseña"
+                        class="mostrar-contrasenna"><i id="iconoConfirmacion" class="fa-solid fa-eye" aria-hidden="true"></i></button>
+
+                    <span id="ayuda-confirmar" class="texto-oculto">Ingrese nuevamente su contraseña.</span>
+                </div>
+            </div>
+
             <!-- Correo -->
             <div>
                 <label for="correo">Correo electrónico</label>
@@ -121,6 +151,9 @@
     <footer>
         <p>&copy; 2026, Alexander Tortós Tormo</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/registro-manual-egresados.js"></script>
 </body>
 
 </html>
