@@ -6,6 +6,8 @@ const contrasenna = document.getElementById("contrasenna");
 const confirmar = document.getElementById("confirmar");
 const escuelas = document.getElementById("escuelas");
 
+const formulario = document.getElementById("fromPerfil");
+
 const btnRegistrarUsuario = document.getElementById("guardar-formulario");
 const btnMostrarContrasenna = document.getElementById("btnMostrarContrasenna");
 const btnMostrarConfirmacion = document.getElementById("btnMostrarConfirmacion");
@@ -156,7 +158,7 @@ function validarCamposVacios() {
     const error = resaltarCamposVacios();
     if (error) {
         Swal.fire({
-            title: "No se puede registrar el egresado",
+            title: "No se puede actualizar la información",
             text: "Complete los campos resaltados.",
             icon: "warning",
             confirmButtonText: "Aceptar"
@@ -177,7 +179,14 @@ function crearCuenta(){
     const informacionRequerida = validarCamposVacios();
 
     if (informacionRequerida){
-        const usuario = {
+        // Recuperar los usuarios si existen (para agregar el nuevo usuario a la lista)
+        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+        if (usuarios === null) { // Crear la lista de usuarios si no existen
+            usuarios = [];
+        }
+
+        // Crear el nuevo usuario
+        const nuevoUsuario = {
             identificacion: identificacion.value,
             nombre: nombre.value,
             contrasenna: contrasenna.value,
@@ -186,14 +195,37 @@ function crearCuenta(){
             escuelas: escuelas.value
         }; // Crear el objeto con la información a guardar 
 
-        localStorage.setItem("usuarios", JSON.stringify(usuario));
+        // Agregarlo al arreglo
+        usuarios.push(nuevoUsuario);
 
-        // Mostrar dato guardado en LS 
-        const usuarioGuardadoLS = JSON.parse(localStorage.getItem("usuarios"));
+        // Guardar la lista el LS
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
-        if (usuario) {
-            console.log(usuarioGuardadoLS.nombre);
-            console.log(usuarioGuardadoLS.correo);
+        // Limpiar el formulario
+        formulario.reset();
+
+        // Mostrar todos los usuarios
+        console.log("Lista de usuarios:");
+
+        for(let i = 0; i < usuarios.length; i++){
+
+            console.log("Usuario " + (i + 1));
+            console.log("Nombre: " + usuarios[i].nombre);
+            console.log("Correo: " + usuarios[i].correo);
+            console.log("-------------------------");
+        }
+    }
+}
+
+function rellenarEspacios(usuarioActual){    
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    for(let i = 0; i < usuarios.length; i++) {
+        if (usuarios[i].correo === usuarioActual) {
+            nombreCompleto.value = usuarios[i].nombre;
+            identificacion.value = usuarios[i].identificacion;
+            correoElectronico.value = usuarios[i].correo;
+            numeroTelefono.value = usuarios[i].telefono;
         }
     }
 }
@@ -201,3 +233,9 @@ function crearCuenta(){
 btnMostrarContrasenna.addEventListener("click", mostrarContrasenna);
 btnMostrarConfirmacion.addEventListener("click", mostrarConfirmacion);
 btnRegistrarUsuario.addEventListener("click", crearCuenta);
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("sesionIniciada") == "true"){
+        rellenarEspacios(localStorage.getItem("usuarioActual"));
+    }
+});

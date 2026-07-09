@@ -13,16 +13,48 @@ function iniciarSesion(){
     let existe = false;
 
     for(let i = 0; i < usuarios.length; i++) {
-        print(usuarios[i].correo)
         if (usuarios[i].correo === correo.value) {
             existe = true;
-            Swal.fire({
-                title: "Bienvenido (a)",
-                text: usuarios[i].nombre,
-                icon: "success",
-                confirmButtonText: "Aceptar"
-            });
-            break; // Ya lo encontró, no necesita seguir buscando
+
+            if (usuarios[i].contrasenna != ""){
+                if (usuarios[i].contrasenna === contrasennia.value){
+                    Swal.fire({
+                        title: "Bienvenido (a)",
+                        text: usuarios[i].nombre,
+                        icon: "success",
+                        confirmButtonText: "Aceptar"
+                    });
+                    localStorage.setItem("sesionIniciada", true);
+
+                    break;
+                } 
+                else{
+                    Swal.fire({
+                        title: "Error al iniciar sesión",
+                        text: "La contraseña ingresada no es correcta.",
+                        icon: "warning",
+                        confirmButtonText: "Aceptar"
+                    });
+                    break;
+                }
+            }
+            else{
+                Swal.fire({
+                    title: "Cuenta incompleta!",
+                    text: "Se encontró una cuenta con el mismo correo, sin embargo no posee una contraseña. Por favor completa tu registro para poder ingresar.",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Aceptar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed){
+                        localStorage.setItem("sesionIniciada", true);
+                        localStorage.setItem("usuarioActual", correo.value);
+                        window.location.href = "perfil-egresado.html"
+                    }
+                });
+                break;
+            }
         }
     }
 
@@ -38,3 +70,9 @@ function iniciarSesion(){
 }
 
 btnIniciarSesion.addEventListener("click", iniciarSesion);
+
+if (localStorage.getItem("sesionIniciada") == null){
+    document.addEventListener("DOMContentLoaded", () => {
+        localStorage.setItem("sesionIniciada", false);
+    });
+}

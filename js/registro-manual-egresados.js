@@ -4,6 +4,8 @@ const correoElectronico = document.getElementById("correo");
 const numeroTelefono = document.getElementById("telefono");
 const fecha = document.getElementById("fecha-registro");
 
+const formulario = document.getElementById("formRegistro");
+
 const btnRegistrarUsuario = document.getElementById("guardar-egresado");
 
 const inputsRequeridos = document.querySelectorAll("input[required]");
@@ -103,21 +105,40 @@ function crearCuenta(){
     const informacionRequerida = validarCamposVacios();
 
     if (informacionRequerida){
-        const usuario = {
+        // Recuperar los usuarios si existen (para agregar el nuevo usuario a la lista)
+        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+        if (usuarios === null) { // Crear la lista de usuarios si no existen
+            usuarios = [];
+        }
+
+        // Crear el nuevo usuario
+        const nuevoUsuario = {
             identificacion: identificacion.value,
             nombre: nombreCompleto.value,
             correo: correoElectronico.value,
             telefono: numeroTelefono.value,
-            fecha: fecha.value
+            fecha: fecha.value,
+            contrasenna: ""
         };
 
-        localStorage.setItem("usuario", JSON.stringify(usuarios));
+        // Agregarlo al arreglo
+        usuarios.push(nuevoUsuario);
 
-        const usuarioGuardadoLS = JSON.parse(localStorage.getItem("usuarios"));
+        // Guardar la lista el LS
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
-        if (usuario) {
-            console.log(usuarioGuardadoLS.nombre);
-            console.log(usuarioGuardadoLS.correo);
+        // Limpiar el formulario
+        formulario.reset();
+
+        // Mostrar todos los usuarios
+        console.log("Lista de usuarios:");
+
+        for(let i = 0; i < usuarios.length; i++){
+
+            console.log("Usuario " + (i + 1));
+            console.log("Nombre: " + usuarios[i].nombre);
+            console.log("Correo: " + usuarios[i].correo);
+            console.log("-------------------------");
         }
     }
 }
