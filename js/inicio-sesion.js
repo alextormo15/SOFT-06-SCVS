@@ -13,6 +13,7 @@ function iniciarSesion(){
     let existe = false;
 
     for(let i = 0; i < usuarios.length; i++) {
+        print(usuarios[i].correo)
         if (usuarios[i].correo === correo.value) {
             existe = true;
             Swal.fire({
@@ -28,7 +29,7 @@ function iniciarSesion(){
     if (existe === false) {
         Swal.fire({
             title: "Error al iniciar sesión",
-            text: "Datos de inicio de sesión incorrectos",
+            text: "El usuario no existe, por favor dirígete a la sección de perfil y completa el registro.",
             icon: "warning",
             confirmButtonText: "Aceptar"
         });

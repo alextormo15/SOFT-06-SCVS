@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <link rel="stylesheet" href="css/generico.css">
-    <link rel="stylesheet" href="css/campos-dinamicos.css"
+    <link rel="stylesheet" href="css/campos-dinamicos.css">
 </head>
 <body>
     <!-- BARRA DE NAVEGACIÓN -->
@@ -64,7 +64,7 @@
                 <span aria-hidden="true" class="label-requerido">*</span>
 
                 <div>
-                    <input type="number" id="identificacion" placeholder="ej. 112341234" disabled required aria-required="true" aria-describedby="ayuda-identificacion">
+                    <input type="number" id="identificacion" placeholder="ej. 112341234" required aria-required="true" aria-describedby="ayuda-identificacion">
 
                     <span id="ayuda-identificacion" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
                 </div>
@@ -91,6 +91,36 @@
                     <input type="number" id="telefono" placeholder="ej. 12345678" required aria-required="true" aria-describedby="ayuda-telefono">
 
                     <span id="ayuda-telefono" class="texto-oculto">Ingrese su un correo válido (ej. usuario@ucenfotec.ac.cr).</span>
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div>
+                <label for="contrasenna">Contraseña</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="password" id="contrasenna" required aria-required="true">
+
+                    <!-- Botón de mostrar contraseña -->
+                    <button type="button" id="btnMostrarContrasenna" aria-label="Mostrar contraseña"
+                        class="mostrar-contrasenna"><i id="iconoContrasenna" class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                </div>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div>
+                <label for="confirmar">Confirmar contraseña</label>
+                <span aria-hidden="true" class="label-requerido">*</span>
+
+                <div>
+                    <input type="password" id="confirmar" required aria-required="true" aria-describedby="ayuda-confirmar">
+
+                    <!-- Botón de mostrar contraseña -->
+                    <button type="button" id="btnMostrarConfirmacion" aria-label="Mostrar contraseña"
+                        class="mostrar-contrasenna"><i id="iconoConfirmacion" class="fa-solid fa-eye" aria-hidden="true"></i></button>
+
+                    <span id="ayuda-confirmar" class="texto-oculto">Ingrese nuevamente su contraseña.</span>
                 </div>
             </div>
 
@@ -126,7 +156,7 @@
                 </div>
             </div>
 
-            <button class="guardar-formulario">Actualizar Datos</button>
+            <button class="guardar-formulario" id="guardar-formulario" type="button">Actualizar Datos</button>
         </form>
     </main>
 
@@ -134,5 +164,8 @@
     <footer>
         <p>&copy; 2026, Alexander Tortós Tormo</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/perfil-egresado.js"></script>
 </body>
 </html>

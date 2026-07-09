@@ -1,80 +1,125 @@
 const identificacion = document.getElementById("identificacion");
-const nombre = document.getElementById("nombre-completo");
-const contrasenna = document.getElementById("contrasenna");
-const confirmar = document.getElementById("confirmar");
-const correo = document.getElementById("correo");
-const telefono = document.getElementById("telefono");
+const nombreCompleto = document.getElementById("nombre-completo");
+const correoElectronico = document.getElementById("correo");
+const numeroTelefono = document.getElementById("telefono");
 const fecha = document.getElementById("fecha-registro");
 
 const btnRegistrarUsuario = document.getElementById("guardar-egresado");
-const btnMostrarContrasenna = document.getElementById("btnMostrarContrasenna");
-const btnMostrarConfirmacion = document.getElementById("btnMostrarConfirmacion");
-const iconoContrasenna = document.getElementById("iconoContrasenna");
-const iconoConfirmacion = document.getElementById("iconoConfirmacion");
 
-function mostrarContrasenna(){
-    if (contrasenna.type === "password") {
+const inputsRequeridos = document.querySelectorAll("input[required]");
 
-        contrasenna.type = "text";
-        iconoContrasenna.classList.remove("fa-eye");
-        iconoContrasenna.classList.add("fa-eye-slash");
-        btnMostrarContrasenna.setAttribute("aria-label", "Ocultar contraseña");
-        btnMostrarContrasenna.setAttribute("aria-pressed", "true");
-
-    } else {
-        contrasenna.type = "password";
-        iconoContrasenna.classList.remove("fa-eye-slash");
-        iconoContrasenna.classList.add("fa-eye");
-        btnMostrarContrasenna.setAttribute("aria-label", "Mostrar contraseña");
-        btnMostrarContrasenna.setAttribute("aria-pressed", "false");
-
-    }
+function validarCedula(numeroCedula){
+    return /^[0-9]{9}$/.test(numeroCedula)
 }
 
-function mostrarConfirmacion(){
-    if (confirmar.type === "password") {
+function validarNombreCompleto(nombre) {
+    return nombre.length >= 3;
+}
 
-        confirmar.type = "text";
-        iconoConfirmacion.classList.remove("fa-eye");
-        iconoConfirmacion.classList.add("fa-eye-slash");
-        btnMostrarConfirmacion.setAttribute("aria-label", "Ocultar contraseña");
-        btnMostrarConfirmacion.setAttribute("aria-pressed", "true");
+function validarCorreo(correo) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+}
 
+function validarTelefono(telefono) {
+    return /^[0-9]{8,12}$/.test(telefono);
+}
+
+function establecerFechaActual() {
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0'); 
+    const dia = String(hoy.getDate()).padStart(2, '0');
+
+    fecha.value = `${anio}-${mes}-${dia}`;
+}
+
+function resaltarCamposVacios() {
+    let error = false;
+
+    // Identificación
+    const cedula = identificacion.value.trim();
+    if (!validarCedula(cedula)) {
+        identificacion.classList.add("input-error");
+        error = true;
     } else {
-        confirmar.type = "password";
-        iconoConfirmacion.classList.remove("fa-eye-slash");
-        iconoConfirmacion.classList.add("fa-eye");
-        btnMostrarConfirmacion.setAttribute("aria-label", "Mostrar contraseña");
-        btnMostrarConfirmacion.setAttribute("aria-pressed", "false");
-
+        identificacion.classList.remove("input-error");
     }
+
+    // Nombre
+    const nombre = nombreCompleto.value.trim();
+    if (!validarNombreCompleto(nombre)) {
+        nombreCompleto.classList.add("input-error");
+        error = true;
+    } else {
+        nombreCompleto.classList.remove("input-error");
+    }
+
+    // Correo
+    const correo = correoElectronico.value.trim();
+    if (!validarCorreo(correo)) {
+        correoElectronico.classList.add("input-error");
+        error = true;
+    } else {
+        correoElectronico.classList.remove("input-error");
+    }
+
+    // Teléfono
+    const telefono = numeroTelefono.value.trim();
+    if (!validarTelefono(telefono)) {
+        numeroTelefono.classList.add("input-error");
+        error = true;
+    } else {
+        numeroTelefono.classList.remove("input-error");
+    }
+
+    return error;
+}
+
+establecerFechaActual();
+
+function validarCamposVacios() {
+    const error = resaltarCamposVacios();
+    if (error) {
+        Swal.fire({
+            title: "No se puede registrar el egresado",
+            text: "Complete los campos resaltados.",
+            icon: "warning",
+            confirmButtonText: "Aceptar"
+        });
+    } else {
+        Swal.fire({
+            title: "Egresado registrado correctamente",
+            text: "Los datos han sido guardados correctamente.",
+            icon: "success",
+            confirmButtonText: "Aceptar"
+        });
+    }
+
+    return !error
 }
 
 function crearCuenta(){
-    // ToDo: Validar los datos
+    const informacionRequerida = validarCamposVacios();
 
-    // Enviar a la base de datos (BD los datos del usuario o guardar en LS)
-    const usuario = {
-        identificacion: identificacion.value,
-        nombre: nombre.value,
-        contrasenna: contrasenna.value,
-        correo: correo.value,
-        telefono: telefono.value,
-        fecha: fecha.value
-    }; // Crear el objeto con la información a guardar 
+    if (informacionRequerida){
+        const usuario = {
+            identificacion: identificacion.value,
+            nombre: nombreCompleto.value,
+            correo: correoElectronico.value,
+            telefono: numeroTelefono.value,
+            fecha: fecha.value
+        };
 
-    localStorage.setItem("usuario", JSON.stringify(usuario));
+        localStorage.setItem("usuario", JSON.stringify(usuarios));
 
-    // Mostrar dato guardado en LS 
-    const usuarioGuardadoLS = JSON.parse(localStorage.getItem("usuario"));
+        const usuarioGuardadoLS = JSON.parse(localStorage.getItem("usuarios"));
 
-    if (usuario) {
-        console.log(usuarioGuardadoLS.nombre);
-        console.log(usuarioGuardadoLS.correo);
+        if (usuario) {
+            console.log(usuarioGuardadoLS.nombre);
+            console.log(usuarioGuardadoLS.correo);
+        }
     }
-
 }
 
-btnMostrarContrasenna.addEventListener("click", mostrarContrasenna);
-btnMostrarConfirmacion.addEventListener("click", mostrarConfirmacion);
 btnRegistrarUsuario.addEventListener("click", crearCuenta);
