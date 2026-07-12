@@ -136,8 +136,11 @@ function crearCuenta(){
         for(let i = 0; i < usuarios.length; i++){
 
             console.log("Usuario " + (i + 1));
+            console.log("Identificacion: " + usuarios[i].identificacion);
             console.log("Nombre: " + usuarios[i].nombre);
             console.log("Correo: " + usuarios[i].correo);
+            console.log("Teléfono: " + usuarios[i].telefono);
+            console.log("Fecha de Registro: " + usuarios[i].fecha);
             console.log("-------------------------");
         }
     }
