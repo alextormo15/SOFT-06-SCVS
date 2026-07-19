@@ -145,10 +145,11 @@ label {
 }
 
 .user-icon{
-    font-size: 20px;
+    font-size: 25px;
     border: none;
     outline: none;
     background: transparent;
+    padding-left: 50px;
 }
 
 .user-icon i {
@@ -189,11 +190,17 @@ label {
     border: 3px solid var(--fuscia);
 }
 
-.botonCrear i{
+.botonCrear{
     display: flex;
-    font-size: x-large;
     flex-direction: column;
     align-items: end;
+}
+
+.botonCrear button{
+    font-size: x-large;
+    border: none;
+    outline: none;
+    background: transparent;
     padding: 10px;
 }
 
@@ -211,4 +218,22 @@ label {
 
 .itemContenido i{
     font-size: large;
+}
+
+.botonEliminar{
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.botonEditar{
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.botonVer{
+    border: none;
+    outline: none;
+    background: transparent;
 }

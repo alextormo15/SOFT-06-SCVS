@@ -24,7 +24,7 @@
             </ul>
 
             <div aria-label="Perfil de usuario">
-                <button class="user-icon"" id="btnPerfil" type="button"><i class="fas fa-user-circle" aria-hidden="true"></i></button>
+                <button class="user-icon" id="btnPerfil" type="button"><i class="fas fa-user-circle" aria-hidden="true"></i></button>
             </div>
         </nav>
     </header>
@@ -37,45 +37,37 @@
             </section>
 
             <div class="botonCrear">
-                <i class="fa-solid fa-square-plus"></i>
+                <button id="agregar-carrera-btn" type="button"><i class="fa-solid fa-square-plus"></i></button>
             </div>
 
             <hr>
 
-            <div class="listaContenido">
-                <div class="itemContenido">
-                    <h2>Bachillerato en Ingeniería del Software</h2>
-                    <div>
-                        <i class="fa-solid fa-pencil" aria-hidden="true"></i>
-                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                    </div>
-                </div>
-                <div class="itemContenido">
-                    <h2>Bachillerato en Sistemas de Información</h2>
-                    <div>
-                        <i class="fa-solid fa-pencil" aria-hidden="true"></i>
-                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                    </div>
-                </div>
-                <div class="itemContenido">
-                    <h2>Bachillerato en Ciberseguridad</h2>
-                    <div>
-                        <i class="fa-solid fa-pencil" aria-hidden="true"></i>
-                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                    </div>
-                </div>
+            <div id="carreras-container">
+                <!-- Los bloques se llaman mediante JavaScript -->
             </div>
         </article>
     </main>
+
+    <!-- Template oculto para clonar un bloque de lugar de trabajo -->
+    <template id="templateCarrera">
+        <div class="listaContenido">
+                <div class="itemContenido">
+                    <h2 class="nombreCarrera"></h2>
+                    <div>
+                        <button class="botonEditar" type="button" aria-label="Eliminar este lugar de trabajo"><i class="fa-solid fa-pencil" aria-hidden="true"></i></button>
+                        <button class="botonEliminar" type="button" aria-label="Eliminar este lugar de trabajo"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+                        <button class="botonVer" type="button" aria-label="Eliminar este lugar de trabajo"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+    </template>
 
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2026, Alexander Tortós Tormo</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/gestion-carreras.js"></script>
 </body>
 
