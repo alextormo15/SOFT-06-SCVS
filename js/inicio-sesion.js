@@ -2,6 +2,7 @@ const contrasennia = document.getElementById("contrasenna");
 const correo = document.getElementById("correo");
 
 const btnIniciarSesion = document.getElementById("btn-ingresar");
+const btnPerfil = document.getElementById("btnPerfil");
 
 function iniciarSesion(){
     // Verificar las credencias con la BD o recuperar los datos de LS
@@ -50,7 +51,7 @@ function iniciarSesion(){
                     if (result.isConfirmed){
                         localStorage.setItem("sesionIniciada", true);
                         localStorage.setItem("usuarioActual", correo.value);
-                        window.location.href = "perfil-egresado.html"
+                        window.location.href = "perfil-egresado.html";
                     }
                 });
                 break;
@@ -69,6 +70,19 @@ function iniciarSesion(){
     
 }
 
+function perfil(){
+    if (localStorage.getItem("sesionIniciada") != null){
+        if(localStorage.getItem("sesionIniciada") == "true"){
+            window.location.href = "perfil-egresado.html";
+        } else {
+            window.location.href = "inicio-sesion.html";
+        }
+    } else{
+        localStorage.setItem("sesionIniciada", false);
+    }
+}
+
+btnPerfil.addEventListener("click", perfil);
 btnIniciarSesion.addEventListener("click", iniciarSesion);
 
 if (localStorage.getItem("sesionIniciada") == null){

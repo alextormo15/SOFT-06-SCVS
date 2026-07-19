@@ -46,12 +46,6 @@
     text-decoration: none;
 }
 
-.navbarIconsGroup{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
 .nav-links{
     display: flex;
     gap: 10px;
@@ -150,8 +144,14 @@ label {
     font-size: 0.9rem;
 }
 
-.user-icon a{
+.user-icon{
     font-size: 20px;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.user-icon i {
     color: var(--blanco);
     text-decoration: none;
 }

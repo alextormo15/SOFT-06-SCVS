@@ -16,6 +16,8 @@ const iconoConfirmacion = document.getElementById("iconoConfirmacion");
 
 const inputsRequeridos = document.querySelectorAll("input[required]");
 
+const btnPerfil = document.getElementById("btnPerfil");
+
 function mostrarContrasenna(){
     if (contrasenna.type === "password") {
 
@@ -230,9 +232,28 @@ function rellenarEspacios(usuarioActual){
     }
 }
 
+function perfil(){
+    if (localStorage.getItem("sesionIniciada") != null){
+        if(localStorage.getItem("sesionIniciada") == "true"){
+            window.location.href = "perfil-egresado.html";
+        } else {
+            window.location.href = "inicio-sesion.html";
+        }
+    } else{
+        localStorage.setItem("sesionIniciada", false);
+    }
+}
+
+btnPerfil.addEventListener("click", perfil);
 btnMostrarContrasenna.addEventListener("click", mostrarContrasenna);
 btnMostrarConfirmacion.addEventListener("click", mostrarConfirmacion);
 btnRegistrarUsuario.addEventListener("click", crearCuenta);
+
+if (localStorage.getItem("sesionIniciada") == null){
+    document.addEventListener("DOMContentLoaded", () => {
+        localStorage.setItem("sesionIniciada", false);
+    });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("sesionIniciada") == "true"){
